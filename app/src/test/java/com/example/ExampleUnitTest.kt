@@ -35,7 +35,8 @@ class ExampleUnitTest {
     fun baseSepoliaConfigHasRealDeployment() {
         val net = DeploymentConfig.BASE_SEPOLIA
         assertEquals(84532L, net.chainId)
-        assertEquals("0x0602074976325a455BA3Fc53fD43294C5a3ABd66", net.dcdnToken)
+        assertEquals("0xc74708521D7c6155c0a79c7786D9faB47283341d", net.dcdnToken)
+        assertEquals(68675740L, net.deployBlock)
         assertEquals("0xd8cb95124fbc5611Ad834ac3efDff85048FA0724", net.ownerSafe)
         listOfNotNull(net.dcdnToken, net.ownerSafe, net.treasury, net.devFund).forEach {
             assertTrue("bad address $it", WalletRepository.isValidAddress(it))

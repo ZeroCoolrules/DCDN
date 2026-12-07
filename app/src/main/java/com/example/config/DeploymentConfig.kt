@@ -38,8 +38,10 @@ object DeploymentConfig {
     }
 
     /**
-     * Base Sepolia testnet deployment, done 2026-09-26 with Hardhat Ignition.
-     * Owner moved to the Safe on 2026-09-30 (tx 0x75c7c2c2bff82d47735b429b162d5f00b99f588cbb5299a0dacf6f28ab146d0c).
+     * Base Sepolia testnet deployment v2 (Ownable2Step build), done 2026-12-07 with Hardhat Ignition
+     * (deployment-id dcdn-v2-baseSepolia, tx 0x8195d1d8312fc4b61343fcd5fa8497188d5c7284a81c90ad65e18e9524ebd0e4).
+     * The Safe accepted ownership on 2026-12-07 (tx 0x878cfbdcca51aca514495b25959cda5f5832b65efed61d4d638a774edd98f7c9).
+     * The v1 token 0x0602074976325a455BA3Fc53fD43294C5a3ABd66 (2026-09-26, one-step Ownable) is retired.
      */
     val BASE_SEPOLIA = NetworkConfig(
         name = "Base Sepolia",
@@ -48,11 +50,11 @@ object DeploymentConfig {
         explorerUrl = "https://sepolia.basescan.org",
         blockscoutApiUrl = "https://base-sepolia.blockscout.com/api/v2",
         safeNetworkPrefix = "basesep",
-        dcdnToken = "0x0602074976325a455BA3Fc53fD43294C5a3ABd66",
+        dcdnToken = "0xc74708521D7c6155c0a79c7786D9faB47283341d",
         ownerSafe = "0xd8cb95124fbc5611Ad834ac3efDff85048FA0724",
         treasury = "0x375CEf117533803cB287ad80Ddca179117e63BEE",
         devFund = "0x391F652bc3c948dBf7Bde95591eB9Dac13B18ea1",
-        deployBlock = 47334963L
+        deployBlock = 68675740L
     )
 
     /**
