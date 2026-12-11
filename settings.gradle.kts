@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "DCDN Treasury"
+rootProject.name = "Stiletto"
 
 include(":app")
