@@ -47,6 +47,8 @@ class LiveChainTest {
         val events = ExplorerRepository(net).loadEvents().getOrThrow()
         assertTrue(events.any { it.title == "Mint" })
         assertTrue(events.any { it.title == "Ownership transferred" })
+        // v2 uses Ownable2Step: the Safe was offered ownership first, then accepted it.
+        assertTrue(events.any { it.title == "Ownership offered" })
         events.forEach { println("LIVE event=$it") }
     }
 }

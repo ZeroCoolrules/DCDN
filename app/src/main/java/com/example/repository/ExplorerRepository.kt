@@ -107,6 +107,9 @@ class ExplorerRepository(
             TOPIC_OWNERSHIP_TRANSFERRED -> base.copy(
                 title = "Ownership transferred", from = topicAddress(topics.getOrNull(1)), to = topicAddress(topics.getOrNull(2))
             )
+            TOPIC_OWNERSHIP_TRANSFER_STARTED -> base.copy(
+                title = "Ownership offered", from = topicAddress(topics.getOrNull(1)), to = topicAddress(topics.getOrNull(2))
+            )
             TOPIC_MINTER_ADDED -> base.copy(title = "Minter added", to = word(data, 0)?.let { wordAddress(it) })
             TOPIC_MINTER_REMOVED -> base.copy(title = "Minter removed", to = word(data, 0)?.let { wordAddress(it) })
             TOPIC_DEV_FUND_UPDATED -> base.copy(title = "Dev fund changed", to = word(data, 0)?.let { wordAddress(it) })
@@ -121,6 +124,8 @@ class ExplorerRepository(
         // keccak256 of the event signatures in contracts/DreamCoin.sol
         const val TOPIC_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
         const val TOPIC_OWNERSHIP_TRANSFERRED = "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0"
+        /** Ownable2Step: owner nominated a new owner, who still has to call acceptOwnership(). */
+        const val TOPIC_OWNERSHIP_TRANSFER_STARTED = "0x38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e22700"
         const val TOPIC_MINTER_ADDED = "0x6ae172837ea30b801fbfcdd4108aa1d5bf8ff775444fd70256b44e6bf3dfc3f6"
         const val TOPIC_MINTER_REMOVED = "0xe94479a9f7e1952cc78f2d6baab678adc1b772d936c6583def489e524cb66692"
         const val TOPIC_DEV_FUND_UPDATED = "0x76238c711356e13e6b0a381b5c1103783d65515e5fc402cbd2266925fdddb3ef"

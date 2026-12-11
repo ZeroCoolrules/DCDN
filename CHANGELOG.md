@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-07 — Point the app at DCDN v2 (Ownable2Step)
+
+**Why:** DCDN was redeployed on Base Sepolia from the newer contract source (two-step ownership, DC-06,
+and the DC-07 fix). The v1 token `0x0602074976325a455BA3Fc53fD43294C5a3ABd66` is retired.
+
+### Changed
+- `config/DeploymentConfig.kt`: Base Sepolia `dcdnToken` is now `0xc74708521D7c6155c0a79c7786D9faB47283341d`,
+  `deployBlock` 68675740. Owner Safe, treasury and dev fund are unchanged. The owner Safe accepted
+  ownership on 2026-12-07.
+- `repository/ExplorerRepository.kt`: decodes `OwnershipTransferStarted` as "Ownership offered", so the
+  two-step handoff no longer shows as an unknown event.
+- Tests: config test checks the v2 address and deploy block; the live test also expects the
+  "Ownership offered" event.
+
+
 ## 2026-09-30 — Base Sepolia, real on-chain data only
 
 **Why:** the app shipped with demo data. It showed invented balances, proposals and payouts, and it had
